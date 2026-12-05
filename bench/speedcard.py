@@ -71,13 +71,13 @@ def stream(b):
                 usage_ct = int(d["usage"]["completion_tokens"])
             for c in d.get("choices") or []:
                 delta = c.get("delta") or {}
-                piece = (delta.get("content") or "") + (delta.get("reasoning_content") or "")
+                piece = (delta.get("content") or "") + (delta.get("reasoning_content") or delta.get("reasoning") or "")
                 if piece:
                     now = time.perf_counter()
                     t_first = now if t_first is None else t_first
                     t_last = now
                     chunks += 1
-                    reasoning += bool(delta.get("reasoning_content"))
+                    reasoning += bool(delta.get("reasoning_content") or delta.get("reasoning"))
     ct = usage_ct if usage_ct else chunks
     dec = max(0, ct - 1)
     dms = (t_last - t_first) if t_first is not None and t_last > t_first else 0
