@@ -1,0 +1,22 @@
+qwen4-35b-a3b-spark
+Serving scripts and engine changes for Qwen4-35B-A3B on one DGX Spark. This repository does not contain model weights.
+
+Models (downloaded by run.sh from Hugging Face at pinned revisions, not redistributed here):
+- Qwen4-35B-A3B by the Qwen team.
+- RadixArk/Qwen4-35B-A3B-NVFP4 by RadixArk, licensed under Apache 2.0 according to its model card.
+- RadixArk/Qwen4-35B-A3B-Dflash2 by RadixArk. Its model card states no license at the pinned revision; check the
+  repository's terms before use.
+
+SGLang (https://github.com/sgl-project/sglang), in the lmsysorg/sglang image, is licensed under Apache 2.0. The files
+under files/sglang/ are either modified copies of SGLang source files from that image or new files loaded by it; each
+carries a notice on its first line, and PATCHES.md describes the changes.
+
+bench/speedcard.py is a Python port of the Decode bench of sparkDash (https://github.com/MiaAI-Lab/sparkDash),
+Copyright 2026 Mia's AI Lab, licensed under Apache 2.0. bench/sparkdash_prompts.json holds prompts copied from
+sparkDash's src/shared/llmPrompts.js at commit e6bf136.
+
+files/data/hot49152_mix.pt (a list of token ids) was built from token frequencies of model replies in coding-agent
+traces, open-source Python libraries and Rust sources. files/data/vl3_models.pt holds the weights of a small predictor fitted on
+features of the drafter's own outputs. Neither contains text.
+
+This project is not affiliated with Qwen, RadixArk, the SGLang project or sparkDash.
