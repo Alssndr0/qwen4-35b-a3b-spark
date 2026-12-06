@@ -2,6 +2,8 @@
 
 Serves [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) as [RadixArk's NVFP4 checkpoint](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4), with [RadixArk's DFlash2 drafter](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2), on a single DGX Spark through an OpenAI-compatible API. It runs on SGLang with 27 changed engine files. On recorded coding-agent sessions it generates about 1.9 times faster than the SGLang settings from the model card, and the agent waits about 65 % less in total.
 
+The same models also have a [vLLM recipe](https://github.com/Alssndr0/qwen4-35b-a3b-spark-vllm) from the same tuning campaign. With several requests at once it gives 14 to 33 % more total output (at 4 and 12 requests), keeps other streams decoding while a new prompt is read, and holds far more context (300,000 tokens, a KV pool of about 6.9 million). For one agent working alone this recipe is still a little ahead. Its [Which recipe](https://github.com/Alssndr0/qwen4-35b-a3b-spark-vllm#which-recipe) section compares the two side by side.
+
 **Status: work in progress.** This is the best configuration so far of an ongoing tuning campaign, published as it stands. Speed and next-token drift are measured; the full quality battery on this exact configuration has not run yet (see [Quality](#quality)). The numbers and files will be updated as the campaign continues.
 
 ## Run it
